@@ -288,7 +288,7 @@
     .wrap{padding:0 26px}
     .portrait{width:100%;opacity:.5}
     .hero-foot{grid-template-columns:1fr}.hero-meta{justify-content:flex-start}
-    .nums{grid-template-columns:1fr 1fr}.num:nth-child(2){border-right:none}.num:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .nums{grid-template-columns:repeat(2,minmax(0,1fr))}.num:nth-child(2){border-right:none}.num:nth-child(-n+2){border-bottom:1px solid var(--line)}
     .job{grid-template-columns:1fr;gap:26px}.job-side{position:static}
     .job::before,.job::after,.proj-blk::before{display:none}
     .showcase,.showcase.flip{grid-template-columns:1fr;gap:40px}.showcase.flip .sc-text{order:0}
@@ -296,6 +296,23 @@
     .sk{grid-template-columns:1fr;gap:6px}
   }
   @media(max-width:700px){
+    .big{font-size:21.5vw}
+    .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .num{padding:30px 16px 26px;min-width:0}
+    .num strong{font-size:clamp(1.9rem,9.5vw,2.6rem);overflow-wrap:anywhere}
+    .num p{font-size:.85rem}
+    .sc-text h3{line-height:1.02;margin:14px 0 10px;font-size:clamp(2.1rem,11vw,3rem)}
+    .sc-kind{margin-bottom:18px}
+    .showcase{padding:48px 0;gap:30px}
+    .proj-name h4{font-size:clamp(1.35rem,6.4vw,1.8rem)}
+    .job{padding:40px 0}
+    .cta{font-size:clamp(3rem,17vw,5rem)}
+    .mail{font-size:clamp(1rem,5.2vw,1.4rem);flex-wrap:wrap;gap:8px}
+    .statement{font-size:clamp(1.6rem,7vw,2.2rem)}
+    .hero-meta{gap:22px}
+    .hero-meta strong{font-size:1.25rem}
+    .contact-row .btn{flex:1 1 auto;justify-content:center}
+    .edu{flex-direction:column;align-items:flex-start;gap:8px}
     .links .pill{display:none}
     .status{letter-spacing:.08em;font-size:.62rem;align-items:flex-start;line-height:1.5}.status .dot{margin-top:4px;flex:none}
     .logo{font-size:.9rem}.pill{padding:8px 14px}.menu-btn{padding:7px 12px}
