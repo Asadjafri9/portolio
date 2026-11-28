@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>Asad Jafri — Software Engineer</title>
-<meta name="description" content="Asad Jafri — Software engineer, competitive programmer, and full-stack developer building software & intelligent systems. Python, FastAPI, React, AI/ML.">
+<meta name="description" content="Asad Jafri — Software developer, competitive programmer, and full-stack developer building AI voice agents, RAG systems and multi-tenant SaaS. Python, FastAPI, React, AI/ML.">
 <meta name="theme-color" content="#050708">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://asadjafri.me/">
+<link rel="preload" as="image" href="images/profile.jpg" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://asadjafri.me/">
 <meta property="og:title" content="Asad Jafri — Software Engineer">
-<meta property="og:description" content="Software engineer, ICPC bronze medalist & full-stack developer building software & intelligent systems. Python · FastAPI · React · AI/ML.">
+<meta property="og:description" content="Software developer, ICPC Asia Regional bronze medalist & full-stack developer building AI voice agents, RAG and multi-tenant SaaS. Python · FastAPI · React · AI/ML.">
 <meta property="og:image" content="https://asadjafri.me/images/profile.jpg">
 <meta property="og:image:width" content="900">
 <meta property="og:image:height" content="900">
@@ -451,6 +452,8 @@
   }
   .exp-item li:hover{color:var(--text);padding-left:26px}
   .exp-item li:hover::before{color:var(--amber);transform:translateX(2px)}
+  .exp-proj{display:flex;align-items:center;gap:10px;margin:16px 0 8px;font-size:.95rem}
+  .exp-proj .live-tag{font-family:var(--mono);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:#8CE99A;border:1px solid rgba(87,185,106,.3);border-radius:100px;padding:2px 9px}
   .exp-item li b{color:var(--text);font-weight:600}
   .impact{
     margin-top:20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;
@@ -551,6 +554,14 @@
     background:rgba(11,15,16,.82);border:1px solid rgba(87,185,106,.3);
     border-radius:100px;padding:5px 12px;backdrop-filter:blur(8px);
   }
+  .proj-live-pill.demo{color:var(--amber-hi);border-color:rgba(244,163,64,.35)}
+  .proj-live-pill.demo .pulse-dot,.proj-live-pill.demo .pulse-dot::after{background:var(--amber)}
+  .proj-art{
+    height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;
+    background:radial-gradient(520px circle at 30% 20%,rgba(244,163,64,.16),transparent 55%),linear-gradient(160deg,#121A1D,#0B0F10);
+  }
+  .pa-title{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;color:var(--text)}
+  .pa-sub{font-family:var(--mono);font-size:.64rem;letter-spacing:.2em;color:var(--bronze)}
   .proj-live-pill .pulse-dot{position:relative;width:6px;height:6px;border-radius:50%;background:#57B96A;flex:none}
   .proj-live-pill .pulse-dot::after{
     content:"";position:absolute;inset:0;border-radius:50%;background:#57B96A;
@@ -775,7 +786,7 @@
   }
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Asad Jafri","jobTitle":"Software Developer","url":"https://asadjafri.me/","email":"mailto:asadjaffri79315@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Karachi","addressCountry":"PK"},"sameAs":["https://github.com/Asadjafri9","https://linkedin.com/in/s-m-asadjafri"],"alumniOf":{"@type":"CollegeOrUniversity","name":"FAST NUCES, Karachi"},"knowsAbout":["Python","FastAPI","React","TypeScript","C++","Artificial Intelligence","Competitive Programming","Blockchain"]}
+{"@context":"https://schema.org","@type":"Person","name":"Asad Jafri","jobTitle":"Software Developer","url":"https://asadjafri.me/","email":"mailto:s.asadjafri9@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Karachi","addressCountry":"PK"},"sameAs":["https://github.com/Asadjafri9","https://linkedin.com/in/s-m-asadjafri"],"alumniOf":{"@type":"CollegeOrUniversity","name":"FAST NUCES, Karachi"},"knowsAbout":["Python","FastAPI","React","TypeScript","C++","Artificial Intelligence","AI Voice Agents","RAG","MCP","Competitive Programming"]}
 </script>
 <noscript><style>#preloader{display:none}.reveal{opacity:1;transform:none}body.locked{overflow:auto}</style></noscript>
 </head>
@@ -798,12 +809,13 @@
       <span class="logo-mark">AJ</span>
       <span>Asad&nbsp;Jafri</span>
     </a>
-    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menuOverlay">☰</button>
     <div class="nav-links">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
+      <a href="play/" target="_blank" rel="noopener">After Hours ↗</a>
       <a href="Asad_Jafri_Resume.pdf" download="Asad_Jafri_Resume.pdf">Resume ↓</a>
       <a href="#contact" class="nav-cta">Let's talk</a>
     </div>
@@ -811,12 +823,13 @@
 </nav>
 
 <!-- MOBILE MENU -->
-<div class="menu-overlay" id="menuOverlay">
+<div class="menu-overlay" id="menuOverlay" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
   <a href="#about">About</a>
   <a href="#experience">Experience</a>
   <a href="#projects">Projects</a>
   <a href="#skills">Skills</a>
   <a href="#contact">Contact</a>
+  <a href="play/" target="_blank" rel="noopener">After Hours ↗</a>
   <a href="Asad_Jafri_Resume.pdf" download="Asad_Jafri_Resume.pdf">Resume ↓</a>
 </div>
 
@@ -839,7 +852,7 @@
           <span class="prompt">&gt;</span> <span id="typeText"></span><span class="caret"></span>
         </div>
         <p class="hero-desc reveal" style="--d:.32s">
-          Computer Science student at <strong>FAST NUCES Karachi</strong>, <span class="am">ICPC bronze medalist</span> with 600+ problems solved, and a full-stack engineer shipping production systems in <strong>Python, FastAPI, React &amp; C++</strong> — with a deep interest in AI and distributed backends.
+          Computer Science student at <strong>FAST NUCES Karachi</strong>, <span class="am">ICPC bronze medalist</span> with 700+ problems solved, and a software developer with <strong>1+ year</strong> of professional experience shipping production backend, full-stack and AI systems in <strong>Python, FastAPI, React &amp; TypeScript</strong> — voice agents, RAG, MCP and multi-tenant SaaS.
         </p>
         <div class="hero-cta reveal" style="--d:.4s">
           <a class="btn btn-primary magnetic" href="#projects">View my work <span class="arr">→</span></a>
@@ -852,8 +865,8 @@
         <div class="hero-frame">
           <img src="images/profile.jpg" alt="Asad Jafri — illustrated portrait" width="900" height="900" decoding="async">
         </div>
-        <div class="chip chip-1"><span class="ico">◆</span><b>600+</b>&nbsp;problems solved</div>
-        <div class="chip chip-2"><span class="ico">★</span><b>ICPC</b>&nbsp;bronze medalist</div>
+        <div class="chip chip-1"><span class="ico">◆</span><b>700+</b>&nbsp;problems solved</div>
+        <div class="chip chip-2"><span class="ico">★</span><b>ICPC Asia</b>&nbsp;bronze medalist</div>
       </div>
     </div>
   </div>
@@ -867,13 +880,15 @@
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track" id="marqueeTrack">
     <div class="marquee-set">
-      <span>Python</span><i>✦</i><span>FastAPI</span><i>✦</i><span>TypeScript</span><i>✦</i><span>React</span><i>✦</i><span>Next.js</span><i>✦</i><span>C++</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>MongoDB</span><i>✦</i><span>AI / ML</span><i>✦</i><span>Gemini</span><i>✦</i><span>Solidity</span><i>✦</i><span>Docker</span><i>✦</i><span>Linux</span><i>✦</i><span>Claude Code</span><i>✦</i><span>Cursor</span><i>✦</i><span>Windsurf</span><i>✦</i><span>Copilot</span><i>✦</i><span>Codex</span><i>✦</i><span>Devin</span><i>✦</i>
+      <span>Python</span><i>✦</i><span>FastAPI</span><i>✦</i><span>TypeScript</span><i>✦</i><span>React</span><i>✦</i><span>Next.js</span><i>✦</i><span>C++</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>MongoDB</span><i>✦</i><span>Redis</span><i>✦</i><span>Gemini</span><i>✦</i><span>Vapi</span><i>✦</i><span>RAG</span><i>✦</i><span>MCP</span><i>✦</i><span>OCR</span><i>✦</i><span>Docker</span><i>✦</i><span>Claude Code</span><i>✦</i><span>Cursor</span><i>✦</i><span>Codex</span><i>✦</i>
     </div>
     <div class="marquee-set" aria-hidden="true">
-      <span>Python</span><i>✦</i><span>FastAPI</span><i>✦</i><span>TypeScript</span><i>✦</i><span>React</span><i>✦</i><span>Next.js</span><i>✦</i><span>C++</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>MongoDB</span><i>✦</i><span>AI / ML</span><i>✦</i><span>Gemini</span><i>✦</i><span>Solidity</span><i>✦</i><span>Docker</span><i>✦</i><span>Linux</span><i>✦</i><span>Claude Code</span><i>✦</i><span>Cursor</span><i>✦</i><span>Windsurf</span><i>✦</i><span>Copilot</span><i>✦</i><span>Codex</span><i>✦</i><span>Devin</span><i>✦</i>
+      <span>Python</span><i>✦</i><span>FastAPI</span><i>✦</i><span>TypeScript</span><i>✦</i><span>React</span><i>✦</i><span>Next.js</span><i>✦</i><span>C++</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>MongoDB</span><i>✦</i><span>Redis</span><i>✦</i><span>Gemini</span><i>✦</i><span>Vapi</span><i>✦</i><span>RAG</span><i>✦</i><span>MCP</span><i>✦</i><span>OCR</span><i>✦</i><span>Docker</span><i>✦</i><span>Claude Code</span><i>✦</i><span>Cursor</span><i>✦</i><span>Codex</span><i>✦</i>
     </div>
   </div>
 </div>
+
+<main id="main-content">
 
 <!-- ABOUT -->
 <section id="about">
@@ -891,7 +906,7 @@
           Engineer by training, <span class="am">competitor by habit</span> — I write code that survives production.
         </p>
         <p class="about-body reveal" style="--d:.1s">
-          I'm a CS student at <strong>FAST NUCES, Karachi</strong> who lives at the intersection of <span class="am">competitive programming</span> and product engineering — 600+ DSA problems across Codeforces and LeetCode, an <strong>ICPC regional bronze</strong>, and a shelf of real deployed products: blockchain ticketing, AI ledger systems, and real-time collaboration platforms. At <strong>Neospark Solutions</strong> I build multi-tenant backend systems in Python &amp; FastAPI for Western clients. I care about clean architecture, honest performance numbers, and software that people actually use.
+          I'm a CS student at <strong>FAST NUCES, Karachi</strong> who lives at the intersection of <span class="am">competitive programming</span> and product engineering — 700+ DSA problems across Codeforces and LeetCode, an <strong>ICPC Asia Regional bronze</strong>, and live AI products: voice interview platforms, voice receptionists, and OCR-driven financial tools. At <strong>Neospark Solutions</strong> I build production backend, full-stack and AI systems — exam-prep platforms, multi-tenant SaaS with payments, and AI document translation — for Western clients. I care about clean architecture, honest performance numbers, and software that people actually use.
         </p>
       </div>
       <div class="about-cards reveal" style="--d:.16s">
@@ -909,7 +924,7 @@
         </div>
         <div class="meta-card spotlight">
           <div class="mc-label">Focus</div>
-          <div class="mc-value">Backends, AI/ML,<br>Distributed Systems</div>
+          <div class="mc-value">AI Agents &amp; Voice,<br>Backends, RAG &amp; MCP</div>
         </div>
       </div>
     </div>
@@ -923,24 +938,24 @@
     <h2 class="sec-title reveal" style="--d:.06s;margin-bottom:44px">Numbers that <span class="am">took the grind.</span></h2>
     <div class="stats-grid reveal" style="--d:.12s">
       <div class="stat">
-        <div class="num" data-count="600" data-suffix="+">0</div>
+        <div class="num" data-count="700" data-suffix="+">0</div>
         <div class="label">DSA Problems Solved</div>
         <div class="sub">CODEFORCES × LEETCODE</div>
       </div>
       <div class="stat">
         <div class="num">Bronze</div>
-        <div class="label">ICPC Regionals Medal</div>
+        <div class="label">ICPC Asia Regional 2026</div>
         <div class="sub">COMPETITIVE PROGRAMMING</div>
       </div>
       <div class="stat">
         <div class="num">Winner</div>
-        <div class="label">Vibe Coding Competition</div>
-        <div class="sub">IBA PROBATTLE</div>
+        <div class="label">Vibe Coding Competition 2026</div>
+        <div class="sub">IBA PRO BATTLE 2026</div>
       </div>
       <div class="stat">
-        <div class="num">2×</div>
-        <div class="label">Runner-up, Coders Cup</div>
-        <div class="sub">2024 &amp; 2025</div>
+        <div class="num">3×</div>
+        <div class="label">Runner-up, FAST Coder's Cup</div>
+        <div class="sub">2024, 2025 &amp; 2026</div>
       </div>
     </div>
   </div>
@@ -969,18 +984,23 @@
           </div>
           <div class="exp-co">
             <a href="https://neospark.com.au/" target="_blank" rel="noopener noreferrer">Neospark Solutions</a>
-            <span class="mode">· Part-time · Australia (Remote)</span>
+            <span class="mode">· Australia (Remote)</span>
           </div>
+          <div class="exp-proj"><b>MasterOwl</b><span class="live-tag">Live</span></div>
           <ul>
-            <li>Engineered a <b>multi-tenant architecture</b> that isolates every client's data end-to-end — one codebase, many secure customers.</li>
-            <li>Ship production backend services with <b>Python &amp; FastAPI</b>, owning features from concept to release across the full SDLC.</li>
-            <li>Collaborate daily with a Western-remote team — code reviews, async comms, and delivery discipline.</li>
+            <li>Built adaptive exam-preparation workflows using <b>React, TypeScript, FastAPI, PostgreSQL, MongoDB and LLM APIs</b>, converting assessment results into targeted practice, reassessment, and AI-assisted curriculum content.</li>
+            <li>Developed interactive <b>Science Labs and Science Worlds</b> and packaged browser-based educational experiences into a <b>Chrome MV3 extension</b>.</li>
+          </ul>
+          <div class="exp-proj"><b>DonationSpark.AI</b><span class="live-tag">Live</span></div>
+          <ul>
+            <li>Developed a <b>multi-tenant SaaS platform</b> using FastAPI and MongoDB with tenant-isolated data, <b>Stripe and PayPal</b> payments, bank reconciliation, Xero integration, and production financial workflows.</li>
+            <li>Automated charity onboarding using <b>Apify, web scraping, database provisioning and Railway deployments</b>.</li>
           </ul>
           <div class="impact">
             <span class="bolt">⚡</span>
             <div class="impact-text">
               <div class="impact-title">Signature automation</div>
-              <p>Client onboarding used to take <b>8 hours of manual setup</b>. I built the pipeline that made it <span class="delta">fully automatic in under 1 hour</span> — triggered by a single URL entry.</p>
+              <p>Charity onboarding used to take <b>8 hours of manual processing</b>. I built the pipeline that made it <span class="delta">automatic in under 1 hour</span>.</p>
             </div>
             <div class="impact-metric">
               <div class="m-num">8h → &lt;1h</div>
@@ -998,10 +1018,10 @@
             <a href="https://neospark.com.au/" target="_blank" rel="noopener noreferrer">Neospark Solutions</a>
             <span class="mode">· Internship · Australia (Remote)</span>
           </div>
+          <div class="exp-proj"><b>Translo</b><span class="live-tag">Live</span></div>
           <ul>
-            <li>Extended backend functionality of a live application used by real clients.</li>
-            <li>Designed <b>REST APIs, real-time SSE pipelines</b>, and AI-based automation workflows.</li>
-            <li>Integrated file processing with cloud storage, <b>MongoDB</b>, auth systems, and admin dashboards.</li>
+            <li>Developed an <b>AI document translation platform</b> using Flask, OpenAI, Anthropic, Gemini, MongoDB, Azure Blob Storage, OCR and SSE — with parallel processing, retry handling, page-aware OCR, ordered merging, and token tracking.</li>
+            <li>Built <b>resumable batch processing</b> and AI review workflows with pause, resume, cancel and retry, DOCX/HTML review, page alignment, and <b>Stripe-based usage billing</b>.</li>
           </ul>
         </div>
       </div>
@@ -1015,53 +1035,40 @@
     <div class="sec-head">
       <div>
         <div class="sec-tag reveal">04 — Projects</div>
-        <h2 class="sec-title reveal" style="--d:.08s">Things I've built.<br><span class="am">All live, all real.</span></h2>
+        <h2 class="sec-title reveal" style="--d:.08s">Things I've built.<br><span class="am">AI, end to end.</span></h2>
       </div>
-      <p class="sec-note reveal" style="--d:.14s">Every project below is deployed and running — click through and try them.</p>
-    </div>
-
-    <div class="filters reveal" id="filters">
-      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All <span class="cnt">6</span></button>
-      <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web Platforms <span class="cnt">4</span></button>
-      <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI-Powered <span class="cnt">3</span></button>
-      <button type="button" class="filter-btn" data-filter="chain" aria-pressed="false">Blockchain <span class="cnt">1</span></button>
+      <p class="sec-note reveal" style="--d:.14s">Selected AI products — voice agents, OCR and real-time interviews.</p>
     </div>
 
     <div class="proj-grid" id="projGrid">
 
-      <!-- EVENTHUB -->
-      <article class="proj-card spotlight reveal tilt" data-cat="web">
+      <article class="proj-card spotlight reveal tilt" data-cat="ai" style="--d:.06s">
         <div class="proj-shot">
-          <a class="browser-link" href="https://eventhub-app-production.up.railway.app" target="_blank" rel="noopener noreferrer" title="Open live site" aria-label="Open EventHub live site">
           <div class="browser">
             <div class="browser-bar">
               <span class="b-dot r"></span><span class="b-dot y"></span><span class="b-dot g"></span>
-              <span class="b-url"><span class="lock">🔒</span> eventhub-app-production.up.railway.app</span>
+              <span class="b-url">AI interview practice platform</span>
             </div>
             <div class="browser-body">
-              <span class="proj-live-pill"><span class="pulse-dot"></span>LIVE</span>
-              <img src="images/projects/eventhub.jpg" alt="EventHub — event discovery platform screenshot" loading="lazy" decoding="async">
+              <span class="proj-live-pill "><span class="pulse-dot"></span>LIVE</span>
+              <div class="proj-art"><div class="pa-title">SkillPrep</div><div class="pa-sub">REAL-TIME VOICE INTERVIEWS</div></div>
             </div>
           </div>
-          </a>
         </div>
         <div class="proj-info">
           <div class="proj-top">
-            <h3>EventHub</h3>
-            <span class="proj-cat">Events Platform</span>
+            <h3>SkillPrep</h3>
+            <span class="proj-cat">AI Interview Practice</span>
           </div>
-          <p class="proj-desc">Full-stack event discovery &amp; management — <b>QR-code check-in</b>, digital tickets, organizer dashboards with analytics, approval flows, and role-based identities. Built for real event operations.</p>
+          <p class="proj-desc">A full-stack AI interview platform with authentication and <b>real-time voice interviews using Gemini Live over WebSockets</b>. Post-interview feedback and performance analysis via DeepSeek on OpenRouter, with configurable interview durations.</p>
           <div class="proj-tags">
-            <span class="proj-tag">FastAPI</span><span class="proj-tag">SQLAlchemy</span><span class="proj-tag">PostgreSQL</span><span class="proj-tag">Jinja2</span>
-          </div>
-          <div class="proj-actions">
-            <a class="pa-live" href="https://eventhub-app-production.up.railway.app" target="_blank" rel="noopener noreferrer">Visit live site <span class="ext">↗</span></a>
+            <span class="proj-tag">Next.js</span><span class="proj-tag">TypeScript</span><span class="proj-tag">FastAPI</span><span class="proj-tag">MongoDB</span><span class="proj-tag">Gemini Live</span><span class="proj-tag">WebSockets</span><span class="proj-tag">DeepSeek</span>
           </div>
         </div>
       </article>
 
       <!-- KHATALENS -->
-      <article class="proj-card spotlight reveal tilt" data-cat="ai" style="--d:.06s">
+      <article class="proj-card spotlight reveal tilt" data-cat="ai">
         <div class="proj-shot">
           <a class="browser-link" href="https://khatalens.up.railway.app" target="_blank" rel="noopener noreferrer" title="Open live site" aria-label="Open KhataLens live site">
           <div class="browser">
@@ -1081,9 +1088,9 @@
             <h3>KhataLens</h3>
             <span class="proj-cat">AI × Fintech</span>
           </div>
-          <p class="proj-desc">Digitizing the backbone of small businesses — <b>photograph a handwritten ledger</b> and Gemini AI extracts names, amounts &amp; statuses. Includes a RAG financial chatbot (English + Roman Urdu) and live analytics.</p>
+          <p class="proj-desc">An AI financial platform that turns <b>handwritten business ledgers</b> into structured data — Gemini-powered OCR extraction, structured storage, and <b>RAG-based semantic querying in English and Roman Urdu</b>.</p>
           <div class="proj-tags">
-            <span class="proj-tag">React</span><span class="proj-tag">TypeScript</span><span class="proj-tag">FastAPI</span><span class="proj-tag">Gemini OCR</span>
+            <span class="proj-tag">FastAPI</span><span class="proj-tag">PostgreSQL</span><span class="proj-tag">React</span><span class="proj-tag">TypeScript</span><span class="proj-tag">Gemini</span><span class="proj-tag">OCR</span><span class="proj-tag">RAG</span>
           </div>
           <div class="proj-actions">
             <a class="pa-live" href="https://khatalens.up.railway.app" target="_blank" rel="noopener noreferrer">Visit live site <span class="ext">↗</span></a>
@@ -1095,143 +1102,30 @@
         </div>
       </article>
 
-      <!-- CHAINPASS -->
-      <article class="proj-card spotlight reveal tilt" data-cat="chain">
+      <article class="proj-card spotlight reveal tilt" data-cat="ai" style="--d:.06s">
         <div class="proj-shot">
-          <a class="browser-link" href="https://chain-pass-psl.vercel.app" target="_blank" rel="noopener noreferrer" title="Open live site" aria-label="Open ChainPass live site">
           <div class="browser">
             <div class="browser-bar">
               <span class="b-dot r"></span><span class="b-dot y"></span><span class="b-dot g"></span>
-              <span class="b-url"><span class="lock">🔒</span> chain-pass-psl.vercel.app</span>
+              <span class="b-url">AI voice receptionist</span>
             </div>
             <div class="browser-body">
-              <span class="proj-live-pill"><span class="pulse-dot"></span>LIVE</span>
-              <img src="images/projects/chainpass.jpg" alt="ChainPass — blockchain ticketing screenshot" loading="lazy" decoding="async">
+              <span class="proj-live-pill demo"><span class="pulse-dot"></span>DEMO</span>
+              <div class="proj-art"><div class="pa-title">AI Voice Receptionist</div><div class="pa-sub">24/7 CALL ANSWERING FOR HVAC</div></div>
             </div>
           </div>
-          </a>
         </div>
         <div class="proj-info">
           <div class="proj-top">
-            <h3>ChainPass</h3>
-            <span class="proj-cat">Blockchain</span>
+            <h3>AI Voice Receptionist</h3>
+            <span class="proj-cat">HVAC Companies</span>
           </div>
-          <p class="proj-desc">A decentralized ticketing platform for PSL-style events — <b>ERC-721 soulbound NFT tickets</b>, role-based access control in Solidity, on-chain verification, and QR-based fraud-proof validation at the gate.</p>
+          <p class="proj-desc">A 24/7 voice receptionist built on <b>Vapi</b> that answers calls, verifies service-area zip codes, collects customer details, books appointments, and saves call transcripts — plus an admin dashboard for call metrics, appointments, availability, customers, and services.</p>
           <div class="proj-tags">
-            <span class="proj-tag">Solidity</span><span class="proj-tag">Hardhat</span><span class="proj-tag">Ethers.js</span><span class="proj-tag">Next.js</span>
-          </div>
-          <div class="proj-actions">
-            <a class="pa-live" href="https://chain-pass-psl.vercel.app" target="_blank" rel="noopener noreferrer">Visit live site <span class="ext">↗</span></a>
-            <a class="pa-gh" href="https://github.com/Asadjafri9/Chain-Pass-Psl-" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-              Code
-            </a>
+            <span class="proj-tag">Vapi</span><span class="proj-tag">AI Voice Agents</span><span class="proj-tag">Appointment Booking</span><span class="proj-tag">Admin Dashboard</span>
           </div>
         </div>
       </article>
-
-      <!-- CIRCLEONE -->
-      <article class="proj-card spotlight reveal tilt" data-cat="web" style="--d:.06s">
-        <div class="proj-shot">
-          <a class="browser-link" href="https://circleone-production.up.railway.app" target="_blank" rel="noopener noreferrer" title="Open live site" aria-label="Open CircleOne live site">
-          <div class="browser">
-            <div class="browser-bar">
-              <span class="b-dot r"></span><span class="b-dot y"></span><span class="b-dot g"></span>
-              <span class="b-url"><span class="lock">🔒</span> circleone-production.up.railway.app</span>
-            </div>
-            <div class="browser-body">
-              <span class="proj-live-pill"><span class="pulse-dot"></span>LIVE</span>
-              <img src="images/projects/circleone.jpg" alt="CircleOne — networking and directory platform screenshot" loading="lazy" decoding="async">
-            </div>
-          </div>
-          </a>
-        </div>
-        <div class="proj-info">
-          <div class="proj-top">
-            <h3>CircleOne</h3>
-            <span class="proj-cat">Directory Platform</span>
-          </div>
-          <p class="proj-desc">A networking &amp; business directory platform — <b>Google OAuth</b>, rich professional profiles, business listings with media, and a polished dark/light themed UI.</p>
-          <div class="proj-tags">
-            <span class="proj-tag">Flask</span><span class="proj-tag">Python</span><span class="proj-tag">PostgreSQL</span><span class="proj-tag">Cloudinary</span>
-          </div>
-          <div class="proj-actions">
-            <a class="pa-live" href="https://circleone-production.up.railway.app" target="_blank" rel="noopener noreferrer">Visit live site <span class="ext">↗</span></a>
-          </div>
-        </div>
-      </article>
-
-      <!-- SYNCSCRIPT -->
-      <article class="proj-card spotlight reveal tilt" data-cat="web ai">
-        <div class="proj-shot">
-          <a class="browser-link" href="https://syncscript-collaboration.up.railway.app/" target="_blank" rel="noopener noreferrer" title="Open live site" aria-label="Open SyncScript live site">
-          <div class="browser">
-            <div class="browser-bar">
-              <span class="b-dot r"></span><span class="b-dot y"></span><span class="b-dot g"></span>
-              <span class="b-url"><span class="lock">🔒</span> syncscript-collaboration.up.railway.app</span>
-            </div>
-            <div class="browser-body">
-              <span class="proj-live-pill"><span class="pulse-dot"></span>LIVE</span>
-              <img src="images/projects/syncscript.jpg" alt="SyncScript — collaborative research platform screenshot" loading="lazy" decoding="async">
-            </div>
-          </div>
-          </a>
-        </div>
-        <div class="proj-info">
-          <div class="proj-top">
-            <h3>SyncScript</h3>
-            <span class="proj-cat">Research × AI</span>
-          </div>
-          <p class="proj-desc">A collaborative research &amp; citation engine — <b>real-time multi-user vaults</b>, role-based access, automatic APA/MLA citations via CrossRef, and a <b>Gemini-powered RAG chat</b> over your sources.</p>
-          <div class="proj-tags">
-            <span class="proj-tag">Next.js</span><span class="proj-tag">TypeScript</span><span class="proj-tag">PostgreSQL</span><span class="proj-tag">Gemini AI</span>
-          </div>
-          <div class="proj-actions">
-            <a class="pa-live" href="https://syncscript-collaboration.up.railway.app/" target="_blank" rel="noopener noreferrer">Visit live site <span class="ext">↗</span></a>
-            <a class="pa-gh" href="https://github.com/Asadjafri9/SyncScript" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-              Code
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- STANDUPBOT -->
-      <article class="proj-card spotlight reveal tilt" data-cat="web ai" style="--d:.06s">
-        <div class="proj-shot">
-          <a class="browser-link" href="https://teamstandup-production.up.railway.app" target="_blank" rel="noopener noreferrer" title="Open live site" aria-label="Open StandupBot live site">
-          <div class="browser">
-            <div class="browser-bar">
-              <span class="b-dot r"></span><span class="b-dot y"></span><span class="b-dot g"></span>
-              <span class="b-url"><span class="lock">🔒</span> teamstandup-production.up.railway.app</span>
-            </div>
-            <div class="browser-body">
-              <span class="proj-live-pill"><span class="pulse-dot"></span>LIVE</span>
-              <img src="images/projects/teamstandup.jpg" alt="StandupBot — async standups platform screenshot" loading="lazy" decoding="async">
-            </div>
-          </div>
-          </a>
-        </div>
-        <div class="proj-info">
-          <div class="proj-top">
-            <h3>StandupBot</h3>
-            <span class="proj-cat">Teams × AI</span>
-          </div>
-          <p class="proj-desc">Async daily standups that actually think — <b>AI-summarized updates</b>, Google OAuth, team timelines, and digest feeds so nobody sits through another status meeting.</p>
-          <div class="proj-tags">
-            <span class="proj-tag">TypeScript</span><span class="proj-tag">Node.js</span><span class="proj-tag">OpenRouter AI</span><span class="proj-tag">Google OAuth</span>
-          </div>
-          <div class="proj-actions">
-            <a class="pa-live" href="https://teamstandup-production.up.railway.app" target="_blank" rel="noopener noreferrer">Visit live site <span class="ext">↗</span></a>
-            <a class="pa-gh" href="https://github.com/Asadjafri9/teamstandup" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-              Code
-            </a>
-          </div>
-        </div>
-      </article>
-
-
 
     </div>
   </div>
@@ -1255,27 +1149,27 @@
         </div>
       </div>
       <div class="skill-block spotlight reveal" style="--d:.06s">
-        <h4>Frameworks</h4>
+        <h4>Backend</h4>
         <div class="skill-items">
-          <span class="skill-pill">FastAPI</span><span class="skill-pill">Flask</span><span class="skill-pill">Next.js</span><span class="skill-pill">React</span><span class="skill-pill">Node.js</span>
+          <span class="skill-pill">FastAPI</span><span class="skill-pill">Flask</span><span class="skill-pill">REST APIs</span><span class="skill-pill">WebSockets</span><span class="skill-pill">SSE</span><span class="skill-pill">Authentication</span><span class="skill-pill">Multi-Tenant SaaS</span>
         </div>
       </div>
       <div class="skill-block spotlight reveal" style="--d:.12s">
-        <h4>Data &amp; Infra</h4>
+        <h4>AI / ML</h4>
         <div class="skill-items">
-          <span class="skill-pill">PostgreSQL</span><span class="skill-pill">MongoDB</span><span class="skill-pill">Redis</span><span class="skill-pill">Docker</span><span class="skill-pill">Railway</span><span class="skill-pill">Linux</span>
+          <span class="skill-pill">AI Agents</span><span class="skill-pill">AI Voice Agents (Vapi)</span><span class="skill-pill">MCP</span><span class="skill-pill">RAG</span><span class="skill-pill">LLM Applications</span><span class="skill-pill">OpenAI</span><span class="skill-pill">Anthropic</span><span class="skill-pill">Gemini</span><span class="skill-pill">DeepSeek</span><span class="skill-pill">OCR</span>
         </div>
       </div>
       <div class="skill-block spotlight reveal" style="--d:.18s">
-        <h4>AI &amp; Workflow</h4>
+        <h4>Databases &amp; Cloud</h4>
         <div class="skill-items">
-          <span class="skill-pill">Gemini API</span><span class="skill-pill">RAG</span><span class="skill-pill">OpenRouter</span><span class="skill-pill">Git</span><span class="skill-pill">CI/CD</span><span class="skill-pill">Postman</span>
+          <span class="skill-pill">PostgreSQL</span><span class="skill-pill">MongoDB</span><span class="skill-pill">Redis</span><span class="skill-pill">Docker</span><span class="skill-pill">Railway</span><span class="skill-pill">Azure Blob Storage</span>
         </div>
       </div>
-      <div class="skill-block wide spotlight reveal" style="--d:.24s">
-        <h4>AI Coding Agents — daily drivers</h4>
+      <div class="skill-block spotlight reveal" style="--d:.24s">
+        <h4>Frontend &amp; Tools</h4>
         <div class="skill-items">
-          <span class="skill-pill">Claude Code</span><span class="skill-pill">Cursor</span><span class="skill-pill">Windsurf</span><span class="skill-pill">GitHub Copilot</span><span class="skill-pill">Codex</span><span class="skill-pill">OpenCode</span><span class="skill-pill">Devin</span>
+          <span class="skill-pill">React</span><span class="skill-pill">Next.js</span><span class="skill-pill">Git</span><span class="skill-pill">Postman</span><span class="skill-pill">Claude Code</span><span class="skill-pill">Codex</span><span class="skill-pill">Cursor</span>
         </div>
       </div>
     </div>
@@ -1320,7 +1214,7 @@
           <span class="rb-ico">PDF</span>
           <div>
             <div class="rb-title">Prefer the formal version?</div>
-            <div class="rb-sub">Asad_Jafri_Resume.pdf · 71 KB · one click, no forms</div>
+            <div class="rb-sub">Asad_Jafri_Resume.pdf · 72 KB · one click, no forms</div>
           </div>
         </div>
         <div class="rb-actions">
@@ -1329,10 +1223,10 @@
         </div>
       </div>
       <div class="contact-links">
-        <a class="contact-link spotlight reveal" style="--d:.16s" href="mailto:asadjaffri79315@gmail.com">
+        <a class="contact-link spotlight reveal" style="--d:.16s" href="mailto:s.asadjafri9@gmail.com">
           <span class="cl-left">
             <span class="cl-ico">✉</span>
-            <span><span class="cl-name">Email</span><br><span class="cl-sub">asadjaffri79315@gmail.com</span></span>
+            <span><span class="cl-name">Email</span><br><span class="cl-sub">s.asadjafri9@gmail.com</span></span>
           </span>
           <span class="cl-arrow">↗</span>
         </a>
@@ -1350,7 +1244,7 @@
           </span>
           <span class="cl-arrow">↗</span>
         </a>
-        <a class="contact-link spotlight reveal" style="--d:.28s" href="tel:03363066119">
+        <a class="contact-link spotlight reveal" style="--d:.28s" href="tel:+923363066119">
           <span class="cl-left">
             <span class="cl-ico">☏</span>
             <span><span class="cl-name">Phone</span><br><span class="cl-sub">+92 336 3066119</span></span>
@@ -1361,6 +1255,8 @@
     </div>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap">
@@ -1396,14 +1292,14 @@
       }, 240);
     }
   }, 90);
-  // safety: never lock the page for more than 4s
+  // safety: never lock the page for more than 1.5s
   setTimeout(function(){
     if (!pre.classList.contains("done")) {
       clearInterval(preTimer);
       pre.classList.add("done");
       document.body.classList.remove("locked");
     }
-  }, 4000);
+  }, 1500);
 
   /* ---------- scroll progress + nav ---------- */
   var topBar = document.getElementById("scrollbar-top");
@@ -1425,25 +1321,35 @@
   /* ---------- mobile menu ---------- */
   var menuBtn = document.getElementById("menuBtn");
   var menuOverlay = document.getElementById("menuOverlay");
-  menuBtn.addEventListener("click", function(){
-    var open = menuOverlay.classList.toggle("open");
+  var menuLinks = menuOverlay.querySelectorAll("a");
+  var lastMenuFocus = null;
+  function setMenu(open){
+    menuOverlay.classList.toggle("open", open);
+    menuOverlay.hidden = !open;
     menuBtn.textContent = open ? "✕" : "☰";
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menuBtn.setAttribute("aria-expanded", String(open));
     document.body.classList.toggle("locked", open);
-  });
-  menuOverlay.querySelectorAll("a").forEach(function(a){
-    a.addEventListener("click", function(){
-      menuOverlay.classList.remove("open");
-      menuBtn.textContent = "☰";
-      document.body.classList.remove("locked");
-    });
-  });
-  function closeMenu(){
-    menuOverlay.classList.remove("open");
-    menuBtn.textContent = "☰";
-    document.body.classList.remove("locked");
+    if (open) menuLinks[0].focus();
+    else lastMenuFocus?.focus();
   }
+  menuBtn.addEventListener("click", function(){
+    var open = !menuOverlay.classList.contains("open");
+    if (open) lastMenuFocus = document.activeElement;
+    setMenu(open);
+  });
+  menuLinks.forEach(function(a){
+    a.addEventListener("click", function(){ setMenu(false); });
+  });
+  function closeMenu(){ setMenu(false); }
   window.addEventListener("keydown", function(e){
-    if (e.key === "Escape" && menuOverlay.classList.contains("open")) closeMenu();
+    if (!menuOverlay.classList.contains("open")) return;
+    if (e.key === "Escape") closeMenu();
+    if (e.key === "Tab") {
+      var first = menuLinks[0], last = menuLinks[menuLinks.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
   });
   window.addEventListener("resize", function(){
     if (window.innerWidth > 768 && menuOverlay.classList.contains("open")) closeMenu();
@@ -1477,7 +1383,7 @@
 
   /* ---------- typewriter ---------- */
   var typeEl = document.getElementById("typeText");
-  var roles = ["software developer", "competitive programmer", "AI & robotics enthusiast", "full-stack engineer"];
+  var roles = ["software developer", "competitive programmer", "AI voice agent builder", "full-stack engineer"];
   if (reduceMotion) {
     typeEl.textContent = roles[0];
   } else {
@@ -1654,30 +1560,6 @@
       });
     });
   }
-
-  /* ---------- project filters ---------- */
-  var filterBtns = document.querySelectorAll(".filter-btn");
-  var projCards = document.querySelectorAll(".proj-card");
-  filterBtns.forEach(function(btn){
-    btn.addEventListener("click", function(){
-      filterBtns.forEach(function(b){ b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
-      btn.classList.add("active");
-      btn.setAttribute("aria-pressed", "true");
-      var f = btn.dataset.filter;
-      projCards.forEach(function(card){
-        var match = f === "all" || (card.dataset.cat || "").split(" ").indexOf(f) !== -1;
-        if (match) {
-          card.classList.remove("hidden-f");
-          card.style.display = "";
-          // retrigger entrance transition
-          void card.offsetWidth;
-          card.style.opacity = ""; card.style.transform = "";
-        } else {
-          card.classList.add("hidden-f");
-        }
-      });
-    });
-  });
 
   /* ---------- experience rail progress ---------- */
   var railFill = document.getElementById("railFill");
